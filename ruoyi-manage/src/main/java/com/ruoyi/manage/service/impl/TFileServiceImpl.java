@@ -271,6 +271,7 @@ public class TFileServiceImpl extends ServiceImpl<TFileMapper, TFile> implements
             response.setStatus(HttpServletResponse.SC_NOT_FOUND);
             return;
         }
+
         try {
             response.setContentType("application/octet-stream");
             response.setHeader("Content-Disposition", "attachment; filename=\"" + tFile.getName() + "\"");
