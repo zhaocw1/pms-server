@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.manage.mapper.TFileMapper">
+
+    <resultMap type="TFile" id="TFileResult">
+        <result property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="filePath" column="file_path"/>
+        <result property="fileType" column="file_type"/>
+        <result property="projectId" column="project_id"/>
+        <result property="milestoneId" column="milestone_id"/>
+        <result property="projectName" column="project_name"/>
+        <result property="milestoneName" column="milestone_name"/>
+        <result property="des" column="des"/>
+        <result property="isDelete" column="is_delete"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="selectTFileVo">
+        select id,
+               name,
+               file_path,
+               file_type,
+               project_id,
+               milestone_id,
+               project_name,
+               milestone_name,
+               des,
+               is_delete,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from t_file
+    </sql>
+
+    <select id="selectTFileList" parameterType="TFile" resultMap="TFileResult">
+        <include refid="selectTFileVo"/>
+        <where>
+            <if test="name != null  and name != ''">and name like concat('%', #{name}, '%')</if>
+            <if test="filePath != null  and filePath != ''">and file_path = #{filePath}</if>
+            <if test="fileType != null  and fileType != ''">and file_type = #{fileType}</if>
+            <if test="projectId != null  and projectId != ''">and project_id = #{projectId}</if>
+            <if test="milestoneId != null  and milestoneId != ''">and milestone_id = #{milestoneId}</if>
+            <if test="projectName != null  and projectName != ''">and project_name like concat('%', #{projectName},
+                '%')
+            </if>
+            <if test="milestoneName != null  and milestoneName != ''">and milestone_name like concat('%',
+                #{milestoneName}, '%')
+            </if>
+            <if test="des != null  and des != ''">and des = #{des}</if>
+            <if test="isDelete != null ">and is_delete = 0</if>
+        </where>
+    </select>
+
+    <select id="selectTFileById" parameterType="String" resultMap="TFileResult">
+        <include refid="selectTFileVo"/>
+        where id = #{id} and is_delete = 0
+    </select>
+
+    <insert id="insertTFile" parameterType="TFile">
+        insert into t_file
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="name != null and name != ''">name,</if>
+            <if test="filePath != null">file_path,</if>
+            <if test="fileType != null">file_type,</if>
+            <if test="projectId != null and projectId != ''">project_id,</if>
+            <if test="milestoneId != null and milestoneId != ''">milestone_id,</if>
+            <if test="projectName != null">project_name,</if>
+            <if test="milestoneName != null">milestone_name,</if>
+            <if test="des != null">des,</if>
+            <if test="isDelete != null">is_delete,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="filePath != null">#{filePath},</if>
+            <if test="fileType != null">#{fileType},</if>
+            <if test="projectId != null and projectId != ''">#{projectId},</if>
+            <if test="milestoneId != null and milestoneId != ''">#{milestoneId},</if>
+            <if test="projectName != null">#{projectName},</if>
+            <if test="milestoneName != null">#{milestoneName},</if>
+            <if test="des != null">#{des},</if>
+            <if test="isDelete != null">#{isDelete},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateTFile" parameterType="TFile">
+        update t_file
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="filePath != null">file_path = #{filePath},</if>
+            <if test="fileType != null">file_type = #{fileType},</if>
+            <if test="projectId != null and projectId != ''">project_id = #{projectId},</if>
+            <if test="milestoneId != null and milestoneId != ''">milestone_id = #{milestoneId},</if>
+            <if test="projectName != null">project_name = #{projectName},</if>
+            <if test="milestoneName != null">milestone_name = #{milestoneName},</if>
+            <if test="des != null">des = #{des},</if>
+            <if test="isDelete != null">is_delete = #{isDelete},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id} and is_delete = 0
+    </update>
+
+    <delete id="deleteTFileById" parameterType="String">
+        delete
+        from t_file
+        where id = #{id}
+    </delete>
+
+    <update id="deleteTFileByIds" parameterType="String">
+        update t_file set is_delete = 1 where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+
+    <select id="selectTFileListByProjectId" parameterType="String" resultType="TFile">
+        select *
+        from t_file
+        where project_id = #{projectId}
+          and is_delete = 0
+    </select>
+
+    <update id="deleteTFileByName" parameterType="String">
+        update t_file set is_delete = 1 where id in
+        <foreach item="name" collection="array" open="(" separator="," close=")">
+            #{name}
+        </foreach>
+    </update>
+
+    <select id="selectTFilesByIds" parameterType="String" resultType="TFile">
+        select * from t_file where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+
+    <update id="deleteTFileByProjectIds" parameterType="String">
+        update t_file set is_delete = 1 where project_id in
+        <foreach item="projectId" collection="array" open="(" separator="," close=")">
+            #{projectId}
+        </foreach>
+    </update>
+
+    <update id="deleteTFileByMilestoneIds" parameterType="String">
+        update t_file set is_delete = 1 where milestone_id in
+        <foreach item="milestoneId" collection="array" open="(" separator="," close=")">
+            #{milestoneId}
+        </foreach>
+    </update>
+
+</mapper>

@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.manage.mapper.TProjectMapper">
+    
+    <resultMap type="TProject" id="TProjectResult">
+        <result property="id"    column="id"    />
+        <result property="name"    column="name"    />
+        <result property="companyName"    column="company_name"    />
+        <result property="projectType"    column="project_type"    />
+        <result property="manageStandard"    column="manage_standard"    />
+        <result property="status"    column="status"    />
+        <result property="directorName"    column="director_name"    />
+        <result property="headName"    column="head_name"    />
+        <result property="description"    column="description"    />
+        <result property="amount"    column="amount"    />
+        <result property="cost"    column="cost"    />
+        <result property="des"    column="des"    />
+        <result property="isDelete"    column="is_delete"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectTProjectVo">
+        select id, name, company_name, project_type, manage_standard, status, director_name, head_name, description, amount, cost,des, is_delete, create_by, create_time, update_by, update_time from t_project
+    </sql>
+
+    <select id="selectTProjectList" parameterType="TProject" resultMap="TProjectResult">
+        <include refid="selectTProjectVo"/>
+        <where>  
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="companyName != null  and companyName != ''"> and company_name like concat('%', #{companyName}, '%')</if>
+            <if test="projectType != null "> and project_type = #{projectType}</if>
+            <if test="manageStandard != null "> and manage_standard = #{manageStandard}</if>
+            <if test="status != null "> and status = #{status}</if>
+            <if test="directorName != null  and directorName != ''"> and director_name like concat('%', #{directorName}, '%')</if>
+            <if test="headName != null  and headName != ''"> and head_name like concat('%', #{headName}, '%')</if>
+            <if test="description != null  and description != ''"> and description = #{description}</if>
+            <if test="amount != null "> and amount = #{amount}</if>
+            <if test="cost != null "> and cost = #{cost}</if>
+            <if test="des != null  and des != ''"> and des = #{des}</if>
+            <if test="isDelete != null "> and is_delete = 0</if>
+            <if test="isProfit == 1">and amount &gt; cost</if>
+            <if test="isProfit == 2">and amount &lt; cost</if>
+            <if test="isProfit == 0">and amount = cost</if>
+        </where>
+    </select>
+    
+    <select id="selectTProjectById" parameterType="String" resultMap="TProjectResult">
+        <include refid="selectTProjectVo"/>
+        where id = #{id} and is_delete = 0;
+    </select>
+
+    <insert id="insertTProject" parameterType="TProject">
+        insert into t_project
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="name != null and name != ''">name,</if>
+            <if test="companyName != null and companyName != ''">company_name,</if>
+            <if test="projectType != null">project_type,</if>
+            <if test="manageStandard != null">manage_standard,</if>
+            <if test="status != null">status,</if>
+            <if test="directorName != null">director_name,</if>
+            <if test="headName != null">head_name,</if>
+            <if test="description != null">description,</if>
+            <if test="amount != null">amount,</if>
+            <if test="cost != null">cost,</if>
+            <if test="des != null">des,</if>
+            <if test="isDelete != null">is_delete,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="companyName != null and companyName != ''">#{companyName},</if>
+            <if test="projectType != null">#{projectType},</if>
+            <if test="manageStandard != null">#{manageStandard},</if>
+            <if test="status != null">#{status},</if>
+            <if test="directorName != null">#{directorName},</if>
+            <if test="headName != null">#{headName},</if>
+            <if test="description != null">#{description},</if>
+            <if test="amount != null">#{amount},</if>
+            <if test="cost != null">#{cost},</if>
+            <if test="des != null">#{des},</if>
+            <if test="isDelete != null">#{isDelete},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTProject" parameterType="TProject">
+        update t_project
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="companyName != null and companyName != ''">company_name = #{companyName},</if>
+            <if test="projectType != null">project_type = #{projectType},</if>
+            <if test="manageStandard != null">manage_standard = #{manageStandard},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="directorName != null">director_name = #{directorName},</if>
+            <if test="headName != null">head_name = #{headName},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="amount != null">amount = #{amount},</if>
+            <if test="cost != null">cost = #{cost},</if>
+            <if test="des != null">des = #{des},</if>
+            <if test="isDelete != null">is_delete = #{isDelete},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id} and is_delete = 0
+    </update>
+
+    <delete id="deleteTProjectById" parameterType="String">
+        delete from t_project where id = #{id}
+    </delete>
+
+    <update id="deleteTProjectByIds" parameterType="String">
+        update t_project set is_delete = 1 where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+
+    <select id="selectProjectAll" resultType="TProject">
+        select * from t_project where is_delete = 0;
+    </select>
+
+    <select id="selectProjectNameAll" resultType="String">
+        select name from t_project where is_delete = 0;
+    </select>
+
+    <select id="selectProjectIdByName" resultType="String">
+        select project_id from t_project where name = #{name} and is_delete = 0;
+    </select>
+
+    <select id="countProjectName" parameterType="String" resultType="int">
+        select count(*) from t_project where name = #{name} and is_delete = 0;
+    </select>
+
+    <select id="countProjectNameExceptSelf" parameterType="TProject" resultType="int">
+        select count(*) from t_project where name = #{name} and id != #{id} and is_delete = 0;
+    </select>
+
+    <update id="updateProjects" >
+        update t_project set amount = CASE id
+        <foreach collection="list" item="item">
+            WHEN #{item.id} THEN #{item.amount}
+        </foreach>
+        END,cost = CASE id
+        <foreach collection="list" item="item">
+            WHEN #{item.id} THEN #{item.cost}
+        </foreach>
+        END
+        where id in
+        <foreach collection="list" item="item" open="(" separator="," close=")">
+            #{item.id}
+        </foreach>;
+    </update>
+
+    <select id="selectProjectsByIds"  parameterType="String" resultType="TProject">
+        select * from t_project where id in
+        <foreach item="id" collection="list" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        and is_delete = 0;
+    </select>
+</mapper>

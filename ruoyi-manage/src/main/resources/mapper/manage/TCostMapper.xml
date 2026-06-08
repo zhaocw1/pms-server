@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.manage.mapper.TCostMapper">
+    
+    <resultMap type="TCost" id="TCostResult">
+        <result property="id"    column="id"    />
+        <result property="projectId"    column="project_id"    />
+        <result property="milestoneId"    column="milestone_id"    />
+        <result property="costType"    column="cost_type"    />
+        <result property="projectName"    column="project_name"    />
+        <result property="milestoneName"    column="milestone_name"    />
+        <result property="amount"    column="amount"    />
+        <result property="manDay"    column="man_day"    />
+        <result property="actualDate"    column="actual_date"    />
+        <result property="description"    column="description"    />
+        <result property="isDelete"    column="is_delete"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectTCostVo">
+        select id, project_id, milestone_id, cost_type, project_name, milestone_name, amount, man_day,actual_date,description, is_delete, create_by, create_time, update_by, update_time from t_cost
+    </sql>
+
+    <select id="selectTCostList" parameterType="TCost" resultMap="TCostResult">
+        <include refid="selectTCostVo"/>
+        <where>  
+            <if test="projectId != null  and projectId != ''"> and project_id = #{projectId}</if>
+            <if test="milestoneId != null  and milestoneId != ''"> and milestone_id = #{milestoneId}</if>
+            <if test="costType != null  and costType != ''"> and cost_type = #{costType}</if>
+            <if test="projectName != null  and projectName != ''"> and project_name like concat('%', #{projectName}, '%')</if>
+            <if test="milestoneName != null  and milestoneName != ''"> and milestone_name like concat('%', #{milestoneName}, '%')</if>
+<!--            <if test="amount != null "> and amount = #{amount}</if>-->
+            <if test="min != null and max != null">
+                and amount BETWEEN #{min} AND #{max}
+            </if>
+            <if test="manDay != null  and manDay != ''"> and man_day = #{manDay}</if>
+            <if test="actualDate != null  and actualDate != ''"> and actual_date = #{actualDate}</if>
+            <if test="description != null  and description != ''"> and description = #{description}</if>
+            <if test="isDelete != null "> and is_delete = 0</if>
+            <if test="startTime != null and endTime != null">
+              and  actual_date >= #{startTime,jdbcType=DATE} and actual_date &lt; #{endTime,jdbcType=DATE}
+            </if>
+        </where>
+    </select>
+    
+    <select id="selectTCostById" parameterType="String" resultMap="TCostResult">
+        <include refid="selectTCostVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertTCost" parameterType="TCost">
+        insert into t_cost
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="projectId != null and projectId != ''">project_id,</if>
+            <if test="milestoneId != null and milestoneId != ''">milestone_id,</if>
+            <if test="costType != null and costType != ''">cost_type,</if>
+            <if test="projectName != null">project_name,</if>
+            <if test="milestoneName != null">milestone_name,</if>
+            <if test="amount != null">amount,</if>
+            <if test="manDay != null">man_day,</if>
+            <if test="actualDate != null">actual_date,</if>
+            <if test="description != null">description,</if>
+            <if test="isDelete != null">is_delete,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="projectId != null and projectId != ''">#{projectId},</if>
+            <if test="milestoneId != null and milestoneId != ''">#{milestoneId},</if>
+            <if test="costType != null and costType != ''">#{costType},</if>
+            <if test="projectName != null">#{projectName},</if>
+            <if test="milestoneName != null">#{milestoneName},</if>
+            <if test="amount != null">#{amount},</if>
+            <if test="manDay != null">#{manDay},</if>
+            <if test="actualDate != null">#{actualDate},</if>
+            <if test="description != null">#{description},</if>
+            <if test="isDelete != null">#{isDelete},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTCost" parameterType="TCost">
+        update t_cost
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="projectId != null and projectId != ''">project_id = #{projectId},</if>
+            <if test="milestoneId != null and milestoneId != ''">milestone_id = #{milestoneId},</if>
+            <if test="costType != null and costType != ''">cost_type = #{costType},</if>
+            <if test="projectName != null">project_name = #{projectName},</if>
+            <if test="milestoneName != null">milestone_name = #{milestoneName},</if>
+            <if test="amount != null">amount = #{amount},</if>
+            <if test="manDay != null">man_day = #{manDay},</if>
+            <if test="actualDate != null">actual_date = #{actualDate},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="isDelete != null">is_delete = #{isDelete},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTCostById" parameterType="String">
+        delete from t_cost where id = #{id}
+    </delete>
+
+    <update id="deleteTCostByIds" parameterType="String">
+        update t_cost set is_delete = 1 where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+
+    <select id="getCostByMilestoneId"  parameterType="String" resultType="TCost">
+        select * from  t_cost where milestone_id = #{milestoneId} and is_delete = 0;
+    </select>
+
+    <update id="deleteTCostByProjectIds" parameterType="String">
+        update t_cost set is_delete = 1 where project_id in
+        <foreach item="projectId" collection="array" open="(" separator="," close=")">
+            #{projectId}
+        </foreach>
+    </update>
+
+    <select id="selectTCostByIds"  parameterType="String" resultType="TCost">
+        select * from t_cost where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        and is_delete = 0;
+    </select>
+
+    <select id="selectProjectCostByProjectId"  parameterType="String" resultType="TCost">
+        select * from t_cost where project_id = #{projectId} and is_delete = 0;
+    </select>
+
+    <update id="deleteTCostByMilestoneIds" parameterType="String">
+        update t_cost set is_delete = 1 where milestone_id in
+        <foreach item="milestoneId" collection="array" open="(" separator="," close=")">
+            #{milestoneId}
+        </foreach>
+    </update>
+
+    <select id="getBarDataListByMilestoneIds" parameterType="String" resultType="TCost">
+        SELECT * FROM t_cost
+        where milestone_id in
+        <foreach item="milestoneId" collection="list" open="(" separator="," close=")">
+            #{milestoneId}
+        </foreach>
+        and is_delete = 0;
+    </select>
+
+    <select id="getBarDataListByCost" parameterType="TCost" resultType="TCost">
+        SELECT * FROM t_cost
+        where cost_type in
+        <foreach item="item" collection="list" open="(" separator="," close=")">
+            #{item.costType}
+        </foreach>
+          and milestone_id in
+        <foreach item="item" collection="list" open="(" separator="," close=")">
+            #{item.milestoneId}
+        </foreach>
+        and is_delete = 0;
+    </select>
+
+    <update id="deleteTCostByMilestoneId" parameterType="String">
+        update t_cost set is_delete = 1 where milestone_id = #{milestoneId}
+    </update>
+
+    <update id="deleteTCostIds" parameterType="String">
+        update t_cost set is_delete = 1  where id in
+        <foreach item="id" collection="list" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+
+    <select id="getMonthLineData" resultType="TCost">
+        select * from t_cost
+        <where>
+        <if test="startTime != null and endTime != null">
+           actual_date >= #{startTime,jdbcType=DATE} and actual_date &lt; #{endTime,jdbcType=DATE}
+        </if>
+        <if test="milestoneId != null  and milestoneId != ''">
+           and milestone_id = #{milestoneId}
+        </if>
+        </where>
+    </select>
+</mapper>

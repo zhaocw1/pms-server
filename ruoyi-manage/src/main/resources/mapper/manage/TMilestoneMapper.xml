@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.manage.mapper.TMilestoneMapper">
+    
+    <resultMap type="TMilestone" id="TMilestoneResult">
+        <result property="id"    column="id"    />
+        <result property="name"    column="name"    />
+        <result property="projectId"    column="project_id"    />
+        <result property="projectName"    column="project_name"    />
+        <result property="status"    column="status"    />
+        <result property="dueDate"    column="due_date"    />
+        <result property="startTime"    column="start_time"    />
+        <result property="directorName"    column="director_name"    />
+        <result property="headName"    column="head_name"    />
+        <result property="contractPrice"    column="contract_price"    />
+        <result property="contractType"    column="contract_type"    />
+        <result property="humanPrice"    column="human_price"    />
+        <result property="cost"    column="cost"    />
+        <result property="description"    column="description"    />
+        <result property="isDelete"    column="is_delete"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectTMilestoneVo">
+        select id, name, project_id,project_name, status, due_date, start_time, director_name, head_name, contract_price, contract_type, human_price, cost, description, is_delete, create_by, create_time, update_by, update_time from t_milestone
+    </sql>
+
+    <select id="selectTMilestoneList" parameterType="TMilestone" resultMap="TMilestoneResult">
+        <include refid="selectTMilestoneVo"/>
+        <where>
+            <if test="id != null  and id != ''"> and id = #{id}</if>
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="projectId != null  and projectId != ''"> and project_id = #{projectId}</if>
+            <if test="projectName != null  and projectName != ''"> and project_name like concat('%', #{projectName}, '%')</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+<!--            <if test="dueDate != null "> and due_date = #{dueDate}</if>-->
+            <if test="dueDateStart != null and dueDateEnd != null">
+                and due_date BETWEEN #{dueDateStart, jdbcType=DATE} AND #{dueDateEnd, jdbcType=DATE}
+            </if>
+<!--            <if test="startTime != null "> and start_time = #{startTime}</if>-->
+            <if test="startTimeStart != null and startTimeEnd != null">
+                and start_time BETWEEN #{startTimeStart, jdbcType=DATE} AND #{startTimeEnd, jdbcType=DATE}
+            </if>
+            <if test="directorName != null  and directorName != ''"> and director_name like concat('%', #{directorName}, '%')</if>
+            <if test="headName != null  and headName != ''"> and head_name like concat('%', #{headName}, '%')</if>
+            <if test="contractPrice != null "> and contract_price = #{contractPrice}</if>
+            <if test="contractType != null  and contractType != ''"> and contract_type = #{contractType}</if>
+            <if test="humanPrice != null "> and human_price = #{humanPrice}</if>
+            <if test="cost != null "> and cost = #{cost}</if>
+            <if test="description != null  and description != ''"> and description = #{description}</if>
+            <if test="isDelete != null "> and is_delete = 0</if>
+            <if test="isProfit == 1">and contract_price &gt; cost</if>
+            <if test="isProfit == 2">and contract_price &lt; cost</if>
+            <if test="isProfit == 0">and contract_price = cost</if>
+        </where>
+    </select>
+    
+    <select id="selectTMilestoneById" parameterType="String" resultMap="TMilestoneResult">
+        <include refid="selectTMilestoneVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertTMilestone" parameterType="TMilestone">
+        insert into t_milestone
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="name != null and name != ''">name,</if>
+            <if test="projectId != null and projectId != ''">project_id,</if>
+            <if test="projectName != null">project_name,</if>
+            <if test="status != null and status != ''">status,</if>
+            <if test="dueDate != null">due_date,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="directorName != null">director_name,</if>
+            <if test="headName != null">head_name,</if>
+            <if test="contractPrice != null">contract_price,</if>
+            <if test="contractType != null">contract_type,</if>
+            <if test="humanPrice != null">human_price,</if>
+            <if test="cost != null">cost,</if>
+            <if test="description != null">description,</if>
+            <if test="isDelete != null">is_delete,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="projectId != null and projectId != ''">#{projectId},</if>
+            <if test="projectName != null">#{projectName},</if>
+            <if test="status != null and status != ''">#{status},</if>
+            <if test="dueDate != null">#{dueDate},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="directorName != null">#{directorName},</if>
+            <if test="headName != null">#{headName},</if>
+            <if test="contractPrice != null">#{contractPrice},</if>
+            <if test="contractType != null">#{contractType},</if>
+            <if test="humanPrice != null">#{humanPrice},</if>
+            <if test="cost != null">#{cost},</if>
+            <if test="description != null">#{description},</if>
+            <if test="isDelete != null">#{isDelete},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTMilestone" parameterType="TMilestone">
+        update t_milestone
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="projectId != null and projectId != ''">project_id = #{projectId},</if>
+            <if test="projectName != null">project_name = #{projectName},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="dueDate != null">due_date = #{dueDate},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="directorName != null">director_name = #{directorName},</if>
+            <if test="headName != null">head_name = #{headName},</if>
+            <if test="contractPrice != null">contract_price = #{contractPrice},</if>
+            <if test="contractType != null">contract_type = #{contractType},</if>
+            <if test="humanPrice != null">human_price = #{humanPrice},</if>
+            <if test="cost != null">cost = #{cost},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="isDelete != null">is_delete = #{isDelete},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTMilestoneById" parameterType="String">
+        delete from t_milestone where id = #{id}
+    </delete>
+
+    <update id="deleteTMilestoneByIds" parameterType="String">
+        update t_milestone set is_delete = 1 where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+
+    <select id="selectByProjectId" parameterType="String" resultType ="TMilestone">
+        select * from t_milestone where project_id = #{projectId} and is_delete = 0
+    </select>
+
+    <select id="selectTMilestoneNameList" parameterType="tMilestone" resultType="String">
+        select name from t_milestone where project_id = #{projectId} and id != #{id} and is_delete = 0;
+    </select>
+
+    <update id="deleteTMilestoneByProjectIds" parameterType="String">
+        update t_milestone set is_delete = 1 where project_id in
+        <foreach item="projectId" collection="array" open="(" separator="," close=")">
+            #{projectId}
+        </foreach>
+    </update>
+
+    <select id="selectTMilestonesByIds" parameterType="String" resultType="TMilestone">
+        select * from t_milestone where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        and is_delete = 0;
+    </select>
+
+    <select id="selectTMilestonesAll" parameterType="String" resultType="TMilestone">
+        select * from t_milestone where  is_delete = 0;
+    </select>
+
+</mapper>
